@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Biblioteca Virtual</title>
+    
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- CSS externo -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container-fluid">
+    <div class="row">
+        
+        <!-- MENU LATERAL -->
+        <div class="col-md-3 col-lg-2 sidebar d-flex flex-column p-3">
+            <h3 class="text-white text-center mb-4">
+                <i class="fas fa-book-open text-primary"></i> Biblio<span class="text-warning">Tech</span>
+            </h3>
+            
+            <!-- Pesquisa -->
+            <div class="input-group mb-4">
+                <input type="text" id="searchInput" class="form-control form-control-sm bg-dark text-light border-secondary" placeholder="Buscar livro...">
+                <button class="btn btn-outline-secondary btn-sm" type="button"><i class="fas fa-search"></i></button>
+            </div>
+
+            <nav id="navbar-example3" class="nav nav-pills flex-column">
+                <a class="nav-link" href="#infantis"><i class="fas fa-child me-2"></i> Infantis</a>
+                <a class="nav-link" href="#didaticos"><i class="fas fa-graduation-cap me-2"></i> Didáticos</a>
+                <a class="nav-link" href="#cursos"><i class="fas fa-laptop-code me-2"></i> Cursos</a>
+
+                <nav class="nav nav-pills flex-column ms-3">
+                    <a class="nav-link" href="#matematica"><i class="fas fa-calculator me-2"></i> Matemática</a>
+                    <a class="nav-link" href="#fisica"><i class="fas fa-atom me-2"></i> Física</a>
+                </nav>
+            </nav>
+
+            <div class="mt-auto text-center text-secondary small">
+                &copy; 2025 Biblioteca Virtual
+            </div>
+        </div>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <div class="col-md-9 col-lg-10 p-4" style="height: 100vh; overflow-y: scroll;" 
+             data-bs-spy="scroll" data-bs-target="#navbar-example3" data-bs-smooth-scroll="true" tabindex="0">
+            
+            <!-- INFANTIS -->
+            <div id="infantis" class="mb-5">
+                <h4>Livros Infantis</h4>
+                <p class="section-desc">
+                    Mergulhe no mundo da imaginação! Nossos livros infantis são selecionados para despertar a criatividade, ensinar valores e garantir horas de diversão para os pequenos leitores.
+                </p>
+                
+                <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4 book-list">
+                    
+                    <!-- Livro 1 -->
+                    <div class="col book-item">
+                        <div class="card book-card">
+                            <div class="book-cover-container">
+                                <img src="https://www.baixelivros.com.br/media/2025/11/o-sol-que-ensinava-a-brilhar.jpg" 
+                                     class="card-img-top" alt="O Sol que Ensina a Brilhar"
+                                     onerror="this.src='https://placehold.co/200x300?text=Sem+Capa'">
+                            </div>
+
+                            <div class="card-body">
+                                <h5 class="card-title">O Sol que Ensina</h5>
+                                <p class="card-author">Anderson Abreu</p>
+
+                                <button onclick="abrirPDF('https://archivepublicdomain.com/files/2025/11/O-sol-que-ensinava-a-brilhar.pdf')" 
+                                        class="btn btn-read">
+                                    <i class="fas fa-book-reader me-2"></i> Ler Agora
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Livro 2 -->
+                    <div class="col book-item">
+                        <div class="card book-card">
+                            <div class="book-cover-container">
+                                <img src="https://www.baixelivros.com.br/media/2020/05/ursinho-urselino.jpg" 
+                                     class="card-img-top" alt="O Ursinho Urselino"
+                                     onerror="this.src='https://placehold.co/200x300?text=Sem+Capa'">
+                            </div>
+
+                            <div class="card-body">
+                                <h5 class="card-title">O Ursinho Urselino</h5>
+                                <p class="card-author">Maynara Abreu</p>
+
+                                <button onclick="abrirPDF('https://5ca0e999-de9a-47e0-9b77-7e3eeab0592c.usrfiles.com/ugd/5ca0e9_1cc8fd18120e4c7f85eafc1c65381b78.pdf')" 
+                                        class="btn btn-read">
+                                    <i class="fas fa-book-reader me-2"></i> Ler Agora
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Livro 3 -->
+                    <div class="col book-item">
+                        <div class="card book-card">
+                            <div class="book-cover-container">
+                                <img src="https://www.baixelivros.com.br/media/2020/05/jovem-pigmeu-290x315.jpg" 
+                                     class="card-img-top" alt="Jovem Pigmeu"
+                                     onerror="this.src='https://placehold.co/200x300?text=Sem+Capa'">
+                            </div>
+
+                            <div class="card-body">
+                                <h5 class="card-title">Jovem Pigmeu</h5>
+                                <p class="card-author">Maynara Abreu</p>
+
+                                <button onclick="abrirPDF('https://5ca0e999-de9a-47e0-9b77-7e3eeab0592c.usrfiles.com/ugd/5ca0e9_f17489977d524bdf9a3e2beb1362836c.pdf')" 
+                                        class="btn btn-read">
+                                    <i class="fas fa-book-reader me-2"></i> Ler Agora
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Livro 4 -->
+                    <div class="col book-item">
+                        <div class="card book-card">
+                            <div class="book-cover-container">
+                                <img src="https://m.media-amazon.com/images/I/71HgBiS-LKL._AC_UF1000,1000_QL80_.jpg" 
+                                     class="card-img-top" alt="Pequeno Príncipe"
+                                     onerror="this.src='https://placehold.co/200x300?text=Sem+Capa'">
+                            </div>
+
+                            <div class="card-body">
+                                <h5 class="card-title">Pequeno Príncipe</h5>
+                                <p class="card-author">Antoine de Saint-Exupéry</p>
+
+                                <button onclick="alert('Link demonstrativo.')" 
+                                        class="btn btn-read">
+                                    <i class="fas fa-book-reader me-2"></i> Ler Agora
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <hr class="border-secondary">
+
+            <!-- DIDÁTICOS -->
+            <div id="didaticos" class="mb-5">
+                <h4>Livros Didáticos</h4>
+                <p class="section-desc">Material de apoio para ensino fundamental e médio.</p>
+                <div class="alert alert-dark"><i class="fas fa-info-circle"></i> Novos livros didáticos serão adicionados em breve.</div>
+            </div>
+
+            <!-- CURSOS -->
+            <div id="cursos" class="mb-5">
+                <h4>Cursos e Apostilas</h4>
+                
+                <!-- Matemática -->
+                <div id="matematica" class="mt-4">
+                    <h5><i class="fas fa-square-root-alt text-warning"></i> Matemática</h5>
+
+                    <div class="row row-cols-1 row-cols-md-3 g-4 book-list">
+                        <div class="col book-item">
+                            <div class="card book-card">
+
+                                <div class="book-cover-container bg-secondary d-flex align-items-center justify-content-center">
+                                    <img src="Captura de tela 2025-11-18 091718.png"
+                                         alt="Fundamentos de Álgebra"
+                                         style="width: 100%; height: 100%; object-fit: cover;"
+                                         onerror="this.src='https://placehold.co/200x300?text=Sem+Capa'">
+                                </div>
+
+                                <div class="card-body">
+                                    <h5 class="card-title">Fundamentos de Álgebra</h5>
+                                    <p class="card-author">Francisco Muniz (UAB/IFCE)</p>
+
+                                    <button onclick="abrirPDF('https://educapes.capes.gov.br/bitstream/capes/429726/2/Fundamentos%20de%20Algebra-%20Livro.pdf')" 
+                                            class="btn btn-read">
+                                        <i class="fas fa-book-open me-2"></i> Ler Apostila
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Física -->
+                <div id="fisica" class="mt-4">
+                    <h5><i class="fas fa-atom text-info"></i> Física</h5>
+
+                    <div class="row row-cols-1 row-cols-md-3 g-4 book-list">
+                         <div class="col book-item">
+                            <div class="card book-card">
+
+                                <div class="book-cover-container bg-secondary d-flex align-items-center justify-content-center">
+                                    <img src="Captura de tela 2025-11-18 091637.png"
+                                    alt="Fundamentos de Álgebra"
+                                    style="width: 100%; height: 100%; object-fit: cover;"
+                                    onerror="this.src='https://placehold.co/200x300?text=Sem+Capa'">
+                                </div>
+
+                                <div class="card-body">
+                                    <h5 class="card-title">Física Básica: Mecânica</h5>
+                                    <p class="card-author">Gilvandenys Sales (UAB/IFCE)</p>
+
+                                    <button onclick="abrirPDF('https://educapes.capes.gov.br/bitstream/capes/429546/2/Fisica%20Basica%201-livro.pdf')" 
+                                            class="btn btn-read">
+                                        <i class="fas fa-book-open me-2"></i> Ler Apostila
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div style="height: 200px;"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- JS externo -->
+<script src="script.js"></script>
+
+</body>
+</html>
